@@ -1,0 +1,6 @@
+Si querés agregar una canción personalizada para la versión de iPhone / GitHub Pages:
+1. Copiá tu archivo .mp3 o .m4a dentro de esta carpeta `musica/` (por ejemplo: `cancion.mp3`).
+2. Abrí `recuerdos.json` (el de esta carpeta `iphone-github-pages`) y poné el nombre en `"musica": { "archivo": "cancion.mp3" }`.
+3. Opcionalmente también podés poner otra canción distinta para el Mirador en `"archivo_final"`.
+
+Si esta carpeta está vacía, suena automáticamente la melodía ambiental cálida generada por el propio juego.

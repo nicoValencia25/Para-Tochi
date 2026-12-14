@@ -1,0 +1,26 @@
+{
+  "name": "Para Tochi — El Camino de las Velas",
+  "short_name": "Para Tochi",
+  "description": "Mi lugar seguro y la mujer de mi vida. Nuestro primer año juntos.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#100a08",
+  "theme_color": "#100a08",
+  "lang": "es-AR",
+  "icons": [
+    {
+      "src": "./icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "./icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}

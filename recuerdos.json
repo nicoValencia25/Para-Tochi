@@ -1,0 +1,223 @@
+{
+  "titulo": "Para Tochi",
+  "subtitulo": "Mi lugar seguro y la mujer de mi vida.",
+  "nombres": "Tochi y Nico",
+  "fecha_inicio": "2025-12-12",
+  "texto_contador": "{0} días eligiéndonos y amándonos siempre.",
+  "texto_inicio": "Tocá la pantalla para empezar a caminar juntos",
+  "mensaje_deseo": "Tochi: yo pedí mi deseo y se hizo realidad el día que te conocí. Te amo con toda mi alma.",
+  "musica": {
+    "archivo": "",
+    "archivo_final": "",
+    "volumen": 0.45
+  },
+  "mimos": [
+    "Sos lo mejor que me pasó en la vida. Te amo.",
+    "Acordate que sos mi lugar seguro, siempre.",
+    "Te extraño mi amor, no puedo vivir sin vos.",
+    "Con tus 1.58 me tenés felizmente gobernado.",
+    "Sos la que hace latir mi corazón más fuerte.",
+    "Te amo más que nada en este mundo.",
+    "Estamos condenados a estar juntos toda la vida. Está en el contrato.",
+    "Sos la mujer más hermosa de todo el mundo.",
+    "Nunca, jamás sos un peso para mí. Sos mi prioridad.",
+    "Mi novia hermosa, sos lo más importante de mi vida.",
+    "Somos una sola alma en dos cuerpos. Te súper extraño.",
+    "Vos sos MÍAAA. Y yo soy solo tuyo, Nico.",
+    "No hay lugar en el mundo donde prefiera estar que pegadito a vos.",
+    "Me encanta verte feliz. Sos la mujer más hermosa del mundo.",
+    "Te amo con todo lo que soy, mi amor."
+  ],
+  "fotos_extra": [
+    { "archivo": "extras/foto2.jpg", "leyenda": "Enero" },
+    { "archivo": "extras/foto6.jpg", "leyenda": "Todo es mejor con vos" },
+    { "archivo": "extras/foto7.jpg", "leyenda": "Te amo" },
+    { "archivo": "extras/foto8.jpg", "leyenda": "Mi lugar favorito" },
+    { "archivo": "extras/foto9.jpg", "leyenda": "Siempre juntos" },
+    { "archivo": "extras/foto10.jpg", "leyenda": "Te adoro" },
+    { "archivo": "extras/foto11.jpg", "leyenda": "Te quiero" },
+    { "archivo": "extras/foto15.jpg", "leyenda": "Construyendo juntos" },
+    { "archivo": "extras/foto16.jpg", "leyenda": "Sos única, Tochi" },
+    { "archivo": "extras/foto17.jpg", "leyenda": "Te amo con mi vida" },
+    { "archivo": "extras/foto18.jpg", "leyenda": "Mi otra mitad" },
+    { "archivo": "extras/octubre_12_2026.jpg", "leyenda": "12 de Octubre" }
+  ],
+  "meses": [
+    {
+      "numero": 1,
+      "nombre": "Diciembre '25",
+      "fecha": "12 y 20 de Diciembre de 2025",
+      "titulo": "¡¡Somos Novios!!",
+      "mensaje": "El 12 de diciembre empezó nuestra historia y el 20 ya estábamos celebrando nuestra primera cena juntitos.\n\nNo sabés lo contento que me ponen los pasitos que damos. Siento que te conozco de toda la vida, amor: me siento seguro, feliz y amado. En tus manos quedó mi corazón, y siempre va a estar ahí.",
+      "foto": "01_diciembre.jpg",
+      "estacion": "verano",
+      "subtitulo_sin_foto": "Diciembre de 2025"
+    },
+    {
+      "numero": 2,
+      "nombre": "Enero",
+      "fecha": "Enero de 2026",
+      "titulo": "Te amo, mi vida",
+      "mensaje": "Con vos todo es más lindo. Gracias por cada risa, cada abrazo y cada momento juntos.",
+      "foto": "02_enero.jpg",
+      "estacion": "verano",
+      "subtitulo_sin_foto": "Enero de 2026"
+    },
+    {
+      "numero": 3,
+      "nombre": "Febrero",
+      "fecha": "14 y 20 de Febrero de 2026",
+      "titulo": "Nuestro Primer San Valentín y Tu Cumpleaños",
+      "mensaje": "El 14 de febrero festejamos nuestro primer San Valentín y nuestros dos meses juntos: somos parte de una sola alma en dos cuerpos, un solo corazón donde vos le das la chispita que lo hace bombear.\n\nY el 20 de febrero celebramos tu primer cumpleaños juntos. Te merecés todo lo lindo y hermoso de la vida, amor; me cambiaste la vida por completo y sos todo para mí.",
+      "foto": "03_febrero.jpg",
+      "estacion": "verano",
+      "subtitulo_sin_foto": "Febrero de 2026",
+      "pregunta": {
+        "texto": "Antes de encender esta vela... según nuestro contrato, ¿quién es la que manda en esta relación?",
+        "opciones": [
+          "Nico, obviamente",
+          "Tochi......",
+          "Un empate técnico"
+        ],
+        "indice_correcto": 1,
+        "respuesta_correcta": "¡Exacto! Con tus 1.58 me tenés felizmente gobernado, y me encanta.",
+        "respuesta_otro": "Jaja buen intento... pero los dos sabemos quién manda acá. Probá otra."
+      }
+    },
+    {
+      "numero": 4,
+      "nombre": "Marzo",
+      "fecha": "Marzo de 2026",
+      "titulo": "Sos lo que más quiero en el mundo",
+      "mensaje": "No necesito nada más cuando te tengo cerca, pegadita a mí.",
+      "foto": "04_marzo.jpg",
+      "estacion": "otono",
+      "subtitulo_sin_foto": "Marzo de 2026"
+    },
+    {
+      "numero": 5,
+      "nombre": "Abril",
+      "fecha": "20 de Abril de 2026",
+      "titulo": "Nuestros Pasitos",
+      "mensaje": "Te convertiste en mi lugar seguro, mi cable a tierra; cuando estoy con vos todo lo malo desaparece, todo es perfecto y hermoso.\n\nMe encanta ver cómo seguimos nuestros pasitos: dormir juntos dos días seguidos —algo que nunca hubiese imaginado—, proyectar nuestro futuro y ver cómo nuestra relación madura y se hace más fuerte cada día. Sos mi mundo, Tochi.",
+      "foto": "05_abril.jpg",
+      "estacion": "otono",
+      "subtitulo_sin_foto": "20 de Abril de 2026"
+    },
+    {
+      "numero": 6,
+      "nombre": "Mayo",
+      "fecha": "7 de Mayo de 2026",
+      "titulo": "Findes de Convivencia",
+      "mensaje": "Llegamos a una nueva etapa donde realmente ya somos uno. Descubrimos los findes de convivencia, haciéndonos compañía en nuestras casitas por el solo hecho de estar juntos, compartiendo el mismo espacio.\n\nCuando estoy con vos mi cabeza está tranquila y solo pienso en cuánto te amo y lo bien que me hacés sentir. Ese futuro que tanto proyecto con vos es lo que más quiero en este mundo.",
+      "foto": "06_mayo.jpg",
+      "estacion": "otono",
+      "subtitulo_sin_foto": "7 de Mayo de 2026"
+    },
+    {
+      "numero": 7,
+      "nombre": "Junio",
+      "fecha": "12 de Junio de 2026",
+      "titulo": "¡Felices 6 Meses, Mi Amor!",
+      "mensaje": "Medio año juntos, Tochi. Me cambiaste la vida por completo: me mostraste lo que es amar de forma incondicional e infinita y me hacés querer ser una mejor persona cada día.\n\nLo más hermoso nuestro es que, después de cada desacuerdo, nos pedimos perdón, nos decimos que nos amamos y al instante buscamos entendernos. Me diste los primeros 6 meses más hermosos de mi vida. Con todo el amor de la galaxia mundial.",
+      "foto": "07_junio.jpg",
+      "estacion": "invierno",
+      "subtitulo_sin_foto": "12 de Junio de 2026"
+    },
+    {
+      "numero": 8,
+      "nombre": "Julio",
+      "fecha": "Julio de 2026",
+      "titulo": "Mi lugar seguro",
+      "mensaje": "Siempre sos mi refugio favorito, incluso en los días más dificiles del año.",
+      "foto": "08_julio.jpg",
+      "estacion": "invierno",
+      "subtitulo_sin_foto": "Julio de 2026"
+    },
+    {
+      "numero": 9,
+      "nombre": "Agosto",
+      "fecha": "Agosto de 2026",
+      "titulo": "Siempre juntos",
+      "mensaje": "No hay lugar en el mundo donde prefiera estar que al lado tuyo, mi amor.",
+      "foto": "09_agosto.jpg",
+      "estacion": "invierno",
+      "subtitulo_sin_foto": "Agosto de 2026"
+    },
+    {
+      "numero": 10,
+      "nombre": "Septiembre",
+      "fecha": "13 de Septiembre de 2026",
+      "titulo": "Los Dos Contra Todo lo Demás",
+      "mensaje": "Pasamos por semanas realmente complicadas que nos llevaron a un lugar difícil, pero logramos salir adelante más fuertes y más enamorados que nunca.\n\nVoy a hacer todo lo que sea necesario para estar con vos toda mi vida; la base de todos mis objetivos es que sean junto a vos. Significa muchísimo saber que somos los dos contra todo lo demás. A veces no puedo creer que me elijas para compartir tu vida, y me hacés sentir la persona más especial del mundo.",
+      "foto": "10_septiembre.jpg",
+      "estacion": "primavera",
+      "subtitulo_sin_foto": "13 de Septiembre de 2026",
+      "pregunta": {
+        "texto": "¿Que le gusta mas a Nico?",
+        "opciones": [
+          "Un super beso",
+          "Una foto tuya",
+          "Un abrazo"
+        ],
+        "indice_correcto": 0,
+        "respuesta_correcta": "Un super beso jejejjeje...., si quiero muchos",
+        "respuesta_otro": "mmmm tambien pero hay algo que me gusta mas, probá otra vez"
+      }
+    },
+    {
+      "numero": 11,
+      "nombre": "Octubre",
+      "fecha": "Octubre de 2026",
+      "titulo": "Cada día te amo más",
+      "mensaje": "Sos la mujer más hermosa del mundo y mi persona favorita para compartir cada día.",
+      "foto": "11_octubre.jpg",
+      "estacion": "primavera",
+      "subtitulo_sin_foto": "Octubre de 2026"
+    },
+    {
+      "numero": 12,
+      "nombre": "Noviembre",
+      "fecha": "Noviembre de 2026",
+      "titulo": "Te amo con mi vida",
+      "mensaje": "Gracias por elegirme todos los días y por hacerme tan feliz, Tochi.",
+      "foto": "12_noviembre.jpg",
+      "estacion": "primavera",
+      "subtitulo_sin_foto": "Noviembre de 2026"
+    },
+    {
+      "numero": 13,
+      "nombre": "Diciembre '26",
+      "fecha": "12 de Diciembre de 2026",
+      "titulo": "Un Año Eligiéndonos",
+      "mensaje": "Llegamos a la última vela de nuestro primer año juntos, mi amor. Caminá un pasito más conmigo hacia El Mirador de las Linternas.",
+      "foto": "13_diciembre_2026.jpg",
+      "estacion": "verano",
+      "subtitulo_sin_foto": "12 de Diciembre de 2026"
+    }
+  ],
+  "final": {
+    "titulo_mirador": "El Mirador de las Linternas",
+    "saludo": "Feliz primer aniversario, Tochi",
+    "parrafos": [
+      "Hace un año, el 12 de diciembre de 2025, empezó la historia más hermosa de mi vida. Mirando atrás cada una de estas velas me doy cuenta de todo lo que crecimos, todo lo que aprendimos y lo fuerte que nos volvimos juntos.",
+      "Sos mi lugar seguro, mi cable a tierra y la única persona con la que me imagino cada etapa de mi vida. Gracias por elegirme todos los días, por tu amor infinito, por acompañarme siempre y por hacerme sentir la persona más afortunada del mundo.",
+      "Que este primer año sea solo el primero de todos los que nos quedan por caminar de la mano. Te amo con toda mi alma, Tochi, hoy y siempre."
+    ],
+    "firma": "Con todo el amor de la galaxia mundial,\nNico",
+    "pregunta_cierre": "¿Seguimos caminando toda la vida juntos?",
+    "opcion_si": "♥  Sí, obvio",
+    "opcion_no": "No",
+    "titulo_no": "¡Opción no válida según nuestro contrato!",
+    "texto_no": "Acá figura firmado que estamos condenados a caminar toda la vida juntos.\n\nProbemos otra vez: ¿seguimos caminando toda la vida juntos?",
+    "opcion_forzada_1": "♥  Sí, para siempre",
+    "opcion_forzada_2": "♥  Sí, obvio que sí",
+    "pase_etiqueta": "VALE OFICIAL DE PRIMER ANIVERSARIO  ·  TOCHI Y NICO",
+    "pase_titulo": "Pase Libre para Pedirle lo que Quieras a Nico",
+    "pase_descripcion": "Válido por cualquier deseo, plan, capricho o pedido especial — lo que vos quieras, cuando vos quieras.\n\nSin fecha de vencimiento  ·  Incondicional  ·  Firmado en nuestro contrato.",
+    "pase_codigo": "N° 12-12-2026   ·   100% CANJEABLE CON NICO",
+    "futuro_cartel": "Continuará...",
+    "futuro_titulo": "Continuará...",
+    "futuro_mensaje": "Acá recién empieza lo más lindo: nuestra casa, nuestros viajes, nuestros proyectos y toda una vida por construir juntos.\n\nGracias por este primer año, Tochi. Lo mejor todavía está por venir."
+  }
+}

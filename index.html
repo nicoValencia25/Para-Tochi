@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="es-AR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="theme-color" content="#100a08" />
+  <meta name="color-scheme" content="dark" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="Para Tochi" />
+  <meta name="format-detection" content="telephone=no" />
+  <meta name="robots" content="noindex, nofollow" />
+
+  <title>Para Tochi — El Camino de las Velas</title>
+
+  <link rel="manifest" href="./manifest.webmanifest" />
+  <link rel="apple-touch-icon" sizes="180x180" href="./icons/apple-touch-icon.png" />
+  <link rel="icon" type="image/png" sizes="192x192" href="./icons/icon-192.png" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500;1,600&family=Lora:ital,wght@0,400;0,500;1,400;1,500&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="./css/styles.css" />
+</head>
+<body>
+  <div id="app" class="app-root">
+    <!-- Fullscreen 2D World Canvas -->
+    <canvas id="world-canvas" aria-label="El Camino de las Velas"></canvas>
+
+    <!-- 1. TITLE OVERLAY -->
+    <section id="title-overlay" class="overlay overlay-title" role="dialog" aria-label="Inicio">
+      <div class="title-center">
+        <div class="ornament">✦ &nbsp;·&nbsp; ✦</div>
+        <h1 id="title-heading" class="title-heading">Para Tochi</h1>
+        <p id="title-subtitle" class="title-subtitle"></p>
+        <p id="title-names" class="title-names"></p>
+        <div id="title-day-pill" class="day-pill hidden">
+          <span id="title-day-text"></span>
+        </div>
+        <div class="title-divider"></div>
+        <button id="btn-start" type="button" class="btn-start-pulse">
+          <span id="title-prompt-text">Tocá para empezar a caminar juntos</span>
+        </button>
+        <button id="btn-restart-fresh" type="button" class="btn-link-subtle hidden">
+          Empezar desde la primera vela
+        </button>
+      </div>
+      <div class="title-footer">
+        <p id="install-tip" class="install-tip hidden">
+          En Safari tocá <strong>Compartir → Agregar a inicio</strong> para abrirlo como app en pantalla completa
+        </p>
+        <p class="title-mini-legend">
+          ◀ ▶ caminar &nbsp;·&nbsp; ↑ saltar &nbsp;·&nbsp; ♥ beso &nbsp;·&nbsp; 🦋 mimo &nbsp;·&nbsp; 🌠 deseo
+        </p>
+      </div>
+    </section>
+
+    <!-- 2. WALKING HUD & iPHONE 17 TOUCH CONTROLS -->
+    <section id="hud-overlay" class="overlay overlay-hud hidden" aria-label="Controles">
+      <!-- Top Bar (clears Dynamic Island) -->
+      <header class="hud-top">
+        <div class="hud-left-slot">
+          <div id="hud-toast" class="hud-toast" aria-live="polite"></div>
+        </div>
+
+        <div class="hud-constellation">
+          <div id="hud-dots" class="hud-dots" aria-label="Progreso de velas"></div>
+          <div id="hud-status" class="hud-status"></div>
+        </div>
+
+        <div class="hud-quick-actions">
+          <button id="btn-mimo" type="button" class="icon-pill" title="Mimo de Emergencia (C)" aria-label="Mimo de emergencia">🦋</button>
+          <button id="btn-wish" type="button" class="icon-pill" title="Estrella Fugaz (E)" aria-label="Estrella fugaz">🌠</button>
+          <button id="btn-mute" type="button" class="icon-pill" title="Música (M)" aria-label="Silenciar o activar música">🔊</button>
+        </div>
+      </header>
+
+      <!-- Bottom Touch Area (clears Home Indicator) -->
+      <footer class="hud-bottom">
+        <!-- Contextual Interactive Prompt / Hold-to-Light Pill -->
+        <div class="hud-context-row">
+          <button id="hud-action-pill" type="button" class="context-pill hidden" aria-label="Interactuar">
+            <span id="hud-action-fill" class="context-pill-fill"></span>
+            <span id="hud-action-text" class="context-pill-text"></span>
+          </button>
+        </div>
+
+        <!-- Ergonomic Thumb Controls Row -->
+        <div class="touch-controls-row">
+          <!-- Smooth slideable left/right walking pad -->
+          <div id="walk-pad" class="walk-pad" role="group" aria-label="Caminar">
+            <button id="btn-walk-left" type="button" class="walk-btn" aria-label="Caminar a la izquierda">
+              <span class="walk-arrow">◀</span>
+            </button>
+            <div class="walk-divider"></div>
+            <button id="btn-walk-right" type="button" class="walk-btn" aria-label="Caminar a la derecha">
+              <span class="walk-arrow">▶</span>
+            </button>
+          </div>
+
+          <!-- Right thumb actions: Kiss & Jump -->
+          <div class="action-pad">
+            <button id="btn-kiss" type="button" class="circle-action-btn kiss-btn" aria-label="Darse un beso">
+              <span class="circle-icon">♥</span>
+              <span class="circle-label">Beso</span>
+            </button>
+            <button id="btn-jump" type="button" class="circle-action-btn jump-btn" aria-label="Saltar juntos">
+              <span class="circle-icon">↑</span>
+              <span class="circle-label">Saltar</span>
+            </button>
+          </div>
+        </div>
+      </footer>
+    </section>
+
+    <!-- 3. QUESTION MODAL -->
+    <section id="question-overlay" class="overlay overlay-modal hidden" role="dialog" aria-modal="true">
+      <div class="warm-card question-card">
+        <div id="q-header" class="card-eyebrow"></div>
+        <p id="q-body" class="question-text"></p>
+        <div id="q-options" class="question-options"></div>
+        <p id="q-feedback" class="question-feedback" aria-live="polite"></p>
+        <div class="card-footer-actions">
+          <button id="btn-q-back" type="button" class="btn-secondary">Volver al camino</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. MEMORY MODAL (Polaroid / Dual Polaroid / Wax Letter + Fullscreen Zoom) -->
+    <section id="memory-overlay" class="overlay overlay-modal hidden" role="dialog" aria-modal="true">
+      <!-- Layout A: Single Polaroid + Dedication Story -->
+      <div id="mem-photo-layout" class="mem-photo-layout hidden">
+        <div id="polaroid-card" class="polaroid-frame tappable" role="button" tabindex="0" aria-label="Ampliar foto">
+          <div class="polaroid-mat">
+            <img id="polaroid-img" alt="Recuerdo" decoding="async" />
+            <span class="zoom-badge">🔍 Ampliar</span>
+          </div>
+          <div id="polaroid-caption" class="polaroid-caption"></div>
+        </div>
+
+        <div class="warm-card story-card">
+          <div id="mem-photo-meta" class="card-eyebrow"></div>
+          <h2 id="mem-photo-title" class="story-title"></h2>
+          <div class="ornament-line">──────── ✦ ────────</div>
+          <div id="mem-photo-scroll" class="story-scroll">
+            <p id="mem-photo-body" class="story-body"></p>
+          </div>
+          <div class="story-actions">
+            <button id="btn-mem-zoom" type="button" class="btn-secondary">Ampliar foto</button>
+            <button id="btn-mem-close" type="button" class="btn-primary">Seguir caminando →</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Layout B: Wax-Sealed Vintage Letter (for months without photo) -->
+      <div id="mem-letter-layout" class="warm-card letter-card hidden">
+        <div class="letter-inner">
+          <div class="wax-seal"><span>♥</span></div>
+          <div id="mem-letter-eyebrow" class="letter-eyebrow"></div>
+          <div id="mem-letter-meta" class="card-eyebrow"></div>
+          <h2 id="mem-letter-title" class="story-title center"></h2>
+          <div class="ornament-line center">──────── ✦ ────────</div>
+          <div id="mem-letter-scroll" class="story-scroll center">
+            <p id="mem-letter-body" class="story-body center"></p>
+          </div>
+          <div class="card-footer-actions">
+            <button id="btn-letter-close" type="button" class="btn-primary">Seguir caminando →</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Layout C: Dual Polaroids + Dedication Note -->
+      <div id="mem-dual-layout" class="mem-dual-layout hidden">
+        <div id="dual-meta" class="card-eyebrow center"></div>
+        <h2 id="dual-title" class="story-title center"></h2>
+        <div class="dual-pair">
+          <div id="dual-pol-1" class="polaroid-frame dual-pol tilt-left tappable" role="button" tabindex="0">
+            <div class="polaroid-mat"><img id="dual-img-1" alt="Foto 1" decoding="async" /></div>
+            <div id="dual-cap-1" class="polaroid-caption"></div>
+          </div>
+          <div id="dual-pol-2" class="polaroid-frame dual-pol tilt-right tappable" role="button" tabindex="0">
+            <div class="polaroid-mat"><img id="dual-img-2" alt="Foto 2" decoding="async" /></div>
+            <div id="dual-cap-2" class="polaroid-caption"></div>
+          </div>
+        </div>
+        <div class="warm-card dual-note-box">
+          <p id="dual-message" class="story-body center italic"></p>
+        </div>
+        <div class="card-footer-actions">
+          <button id="btn-dual-close" type="button" class="btn-primary">Seguir caminando →</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. FINALE OVERLAY (Letter, Force-Yes, Golden Pass, Sky Contemplation, Gallery) -->
+    <section id="finale-overlay" class="overlay overlay-finale hidden">
+      <!-- 5A. Anniversary Letter -->
+      <div id="finale-letter-card" class="warm-card finale-letter-card hidden" role="dialog" aria-modal="true">
+        <div class="finale-header">
+          <div id="finale-mirador-tag" class="card-eyebrow center"></div>
+          <h2 id="finale-saludo" class="finale-saludo"></h2>
+        </div>
+
+        <div id="finale-scroll" class="story-scroll finale-scroll">
+          <div id="finale-paragraphs" class="finale-paragraphs"></div>
+          <p id="finale-firma" class="finale-firma hidden"></p>
+        </div>
+
+        <div id="finale-closing" class="finale-closing hidden">
+          <p id="finale-pregunta" class="finale-pregunta"></p>
+          <div class="choice-row">
+            <button id="btn-finale-yes" type="button" class="choice-btn selected"></button>
+            <button id="btn-finale-no" type="button" class="choice-btn"></button>
+          </div>
+        </div>
+
+        <div id="finale-next-row" class="card-footer-actions">
+          <button id="btn-finale-next" type="button" class="btn-primary">Seguir leyendo →</button>
+        </div>
+      </div>
+
+      <!-- 5B. Playful Contract Clause Forced-Yes -->
+      <div id="finale-force-card" class="warm-card force-yes-card hidden" role="dialog" aria-modal="true">
+        <div class="card-eyebrow center">✦ &nbsp; CLÁUSULA DEL CONTRATO &nbsp; ✦</div>
+        <h2 id="fy-title" class="story-title center"></h2>
+        <p id="fy-body" class="story-body center"></p>
+        <div class="choice-row">
+          <button id="btn-fy-1" type="button" class="choice-btn selected"></button>
+          <button id="btn-fy-2" type="button" class="choice-btn"></button>
+        </div>
+        <p class="subtle-hint">Esta vez no hay escapatoria ♥</p>
+      </div>
+
+      <!-- 5C. Golden Anniversary Pass -->
+      <div id="finale-pass-card" class="warm-card pass-card hidden" role="dialog" aria-modal="true">
+        <div class="pass-inner">
+          <div class="wax-seal pass-seal"><span>♥</span></div>
+          <div id="pass-eyebrow" class="card-eyebrow center"></div>
+          <h2 id="pass-title" class="pass-title"></h2>
+          <div class="ornament-line center">──────────── ✦ ────────────</div>
+          <p id="pass-body" class="story-body center"></p>
+          <div class="pass-stamp">
+            <span id="pass-code"></span>
+          </div>
+          <div class="pass-actions">
+            <button id="btn-pass-sky" type="button" class="btn-primary">✨ Contemplar las linternas</button>
+            <button id="btn-pass-gallery" type="button" class="btn-secondary">📷 Galería del año</button>
+            <button id="btn-pass-path" type="button" class="btn-secondary">→ Volver al camino</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- 5D. Pure Sky Lantern Contemplation -->
+      <div id="finale-sky-ui" class="finale-sky-ui hidden">
+        <div class="sky-top-banner">
+          <div id="sky-title" class="sky-title"></div>
+          <button id="btn-sky-mute" type="button" class="icon-pill small" aria-label="Música">🔊</button>
+        </div>
+        <div class="sky-bottom-bar">
+          <button id="btn-sky-letter" type="button" class="sky-pill">✉ Carta</button>
+          <button id="btn-sky-pass" type="button" class="sky-pill hidden">✦ Tu pase</button>
+          <button id="btn-sky-gallery" type="button" class="sky-pill">📷 Galería</button>
+          <button id="btn-sky-kiss" type="button" class="sky-pill">♥ Beso</button>
+          <button id="btn-sky-mimo" type="button" class="sky-pill">🦋 Mimo</button>
+          <button id="btn-sky-wish" type="button" class="sky-pill">🌠 Estrella</button>
+          <button id="btn-sky-path" type="button" class="sky-pill accent">→ Camino</button>
+        </div>
+      </div>
+
+      <!-- 5E. Year Polaroid Gallery -->
+      <div id="finale-gallery-overlay" class="gallery-overlay hidden" role="dialog" aria-modal="true">
+        <div class="gallery-header">
+          <h2 class="gallery-title">Nuestro año en recuerdos</h2>
+          <p class="gallery-sub">Tocá cualquier foto para ampliarla</p>
+        </div>
+        <div id="gallery-scroll" class="gallery-scroll">
+          <div id="gallery-grid" class="gallery-grid"></div>
+        </div>
+        <div class="gallery-footer">
+          <button id="btn-gal-sky" type="button" class="btn-primary">✨ Volver a las linternas</button>
+          <button id="btn-gal-path" type="button" class="btn-secondary">→ Volver al camino</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. SECRET FUTURE HOUSE NOTE ("Continuará...") -->
+    <section id="future-overlay" class="overlay overlay-modal hidden" role="dialog" aria-modal="true">
+      <div class="warm-card letter-card future-card">
+        <div class="letter-inner">
+          <div class="card-eyebrow center">✦ &nbsp; NUESTRO PRÓXIMO CAPÍTULO &nbsp; ✦</div>
+          <h2 id="future-title" class="story-title center italic future-title"></h2>
+          <div class="ornament-line center">──────── ♥ ────────</div>
+          <p id="future-body" class="story-body center"></p>
+          <div class="card-footer-actions">
+            <button id="btn-future-close" type="button" class="btn-primary">Seguir caminando juntos →</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. FULLSCREEN PHOTO ZOOM LIGHTBOX (works for Month photos AND Gallery!) -->
+    <section id="photo-zoom-overlay" class="overlay overlay-zoom hidden" role="dialog" aria-modal="true">
+      <button id="btn-zoom-close" type="button" class="zoom-close-btn" aria-label="Cerrar foto">✕</button>
+      <div class="polaroid-frame zoom-polaroid">
+        <div class="zoom-img-wrap">
+          <img id="zoom-img" alt="Foto ampliada" />
+        </div>
+        <div id="zoom-caption" class="polaroid-caption zoom-caption"></div>
+      </div>
+    </section>
+
+    <!-- 8. FLOATING WHISPER CARD (Mimo de Emergencia / Estrella Fugaz) -->
+    <aside id="whisper-card" class="whisper-card" aria-live="polite">
+      <div id="whisper-label" class="whisper-label"></div>
+      <p id="whisper-text" class="whisper-text"></p>
+    </aside>
+  </div>
+
+  <script src="./js/audio.js"></script>
+  <script src="./js/world.js"></script>
+  <script src="./js/app.js"></script>
+</body>
+</html>
