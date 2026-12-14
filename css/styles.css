@@ -39,6 +39,8 @@ html, body {
   background-color: var(--bg-deep);
   color: var(--cream-text);
   font-family: var(--ui);
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
   -webkit-font-smoothing: antialiased;
   -webkit-user-select: none;
   user-select: none;
@@ -891,55 +893,55 @@ html, body {
 }
 
 .finale-letter-card {
-  width: min(100%, 680px);
+  width: min(100%, 640px);
   max-height: 82dvh;
-  padding: 24px 22px 20px;
+  padding: 20px 20px 16px;
   background: rgba(22, 12, 9, 0.84);
   display: flex;
   flex-direction: column;
 }
 
 .finale-saludo {
-  margin: 8px 0 14px;
+  margin: 6px 0 11px;
   font-family: var(--serif);
   font-weight: 600;
-  font-size: clamp(26px, 6.8vw, 36px);
+  font-size: clamp(22px, 5.4vw, 29px);
   color: var(--gold-bright);
   text-align: center;
   line-height: 1.12;
 }
 
 .finale-paragraphs p {
-  margin: 0 0 14px;
+  margin: 0 0 10px;
   font-family: var(--body);
-  font-size: clamp(15.5px, 4vw, 17.5px);
-  line-height: 1.65;
+  font-size: clamp(13.5px, 3.4vw, 15px);
+  line-height: 1.56;
   color: var(--cream-text);
   text-align: center;
   animation: fadeInSoft 0.35s ease;
 }
 
 .finale-firma {
-  margin: 6px 0 4px;
+  margin: 4px 0 2px;
   font-family: var(--body);
   font-style: italic;
-  font-size: 16px;
+  font-size: 14px;
   color: #eac694;
   text-align: right;
   white-space: pre-line;
 }
 
 .finale-closing {
-  margin-top: 12px;
-  padding-top: 10px;
+  margin-top: 10px;
+  padding-top: 9px;
   border-top: 1px solid rgba(214, 164, 98, 0.25);
   text-align: center;
 }
 
 .finale-pregunta {
-  margin: 0 0 14px;
+  margin: 0 0 11px;
   font-family: var(--serif);
-  font-size: clamp(20px, 5.2vw, 24px);
+  font-size: clamp(17.5px, 4.4vw, 21px);
   color: #fcdc9e;
 }
 
@@ -947,14 +949,14 @@ html, body {
   display: flex;
   justify-content: center;
   flex-wrap: wrap;
-  gap: 12px;
+  gap: 10px;
 }
 
 .choice-btn {
-  min-width: 140px;
-  padding: 12px 22px;
+  min-width: 132px;
+  padding: 10px 20px;
   font-family: var(--serif);
-  font-size: 18px;
+  font-size: 16px;
   color: #fce8c2;
   background: rgba(44, 26, 18, 0.72);
   border: 1.4px solid rgba(194, 146, 88, 0.56);
@@ -1615,35 +1617,40 @@ html, body {
   }
 
   .finale-letter-card {
-    padding: 12px 18px 10px;
-    max-height: 94dvh;
+    padding: 10px 16px 10px;
+    max-height: 92dvh;
+    max-width: 620px;
   }
 
   .finale-saludo {
-    font-size: 22px;
-    margin: 2px 0 6px;
+    font-size: 19px;
+    margin: 2px 0 5px;
   }
 
   .finale-paragraphs p {
-    font-size: 14px;
-    line-height: 1.48;
-    margin-bottom: 8px;
+    font-size: 12.5px;
+    line-height: 1.44;
+    margin-bottom: 6px;
+  }
+
+  .finale-firma {
+    font-size: 12.5px;
   }
 
   .finale-closing {
-    margin-top: 8px;
-    padding-top: 8px;
+    margin-top: 6px;
+    padding-top: 6px;
   }
 
   .finale-pregunta {
-    font-size: 17px;
-    margin-bottom: 8px;
+    font-size: 15.5px;
+    margin-bottom: 6px;
   }
 
   .choice-btn {
-    padding: 8px 16px;
-    font-size: 15px;
-    min-width: 120px;
+    padding: 7px 15px;
+    font-size: 14px;
+    min-width: 112px;
   }
 
   .force-yes-card {
