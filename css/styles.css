@@ -1313,125 +1313,426 @@ html, body {
 }
 
 /* ==================== LANDSCAPE (iPhone 17 Sideways & Desktop) ==================== */
-@media (orientation: landscape) and (min-width: 640px) {
+@media (orientation: landscape) and (min-width: 600px) {
   .mem-photo-layout {
     width: min(100%, 960px);
     flex-direction: row;
     align-items: center;
     justify-content: center;
-    gap: 24px;
+    gap: 20px;
   }
 
   .mem-photo-layout .polaroid-frame {
     width: auto;
-    max-width: 44%;
-    max-height: 82dvh;
+    max-width: 42%;
+    max-height: 86dvh;
   }
 
   .mem-photo-layout .polaroid-mat img {
-    max-height: 60dvh;
-    max-width: 38vw;
+    max-height: 62dvh;
+    max-width: 36vw;
   }
 
   .story-card {
-    flex: 1 1 52%;
-    max-height: 82dvh;
+    flex: 1 1 54%;
+    max-height: 86dvh;
   }
 
   .gallery-grid {
-    grid-template-columns: repeat(auto-fill, minmax(175px, 1fr));
-    gap: 16px;
-  }
-
-  .hud-bottom {
-    gap: 8px;
-  }
-
-  .walk-btn {
-    width: 68px;
-    height: 52px;
-  }
-
-  .circle-action-btn {
-    width: 54px;
-    height: 54px;
+    grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+    gap: 14px;
   }
 
   .whisper-card {
-    top: calc(var(--sat) + 56px);
+    top: calc(var(--sat) + 52px);
   }
 }
 
-/* Short landscape height (iPhone 17 rotated sideways ~393-402px tall) */
-@media (orientation: landscape) and (max-height: 460px) {
+/* Short landscape height (iPhone 17 rotated sideways: ~300px in Safari, ~402px in Home Screen PWA) */
+@media (orientation: landscape) and (max-height: 480px) {
+  /* 1. Title screen: compact & never clipped even with Safari bar visible */
   .overlay-title {
-    padding-top: 14px;
-    padding-bottom: 10px;
+    padding: calc(var(--sat) + 8px) calc(var(--sar) + 20px) calc(var(--sab) + 8px) calc(var(--sal) + 20px);
+    overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .ornament {
+    font-size: 12px;
+    margin-bottom: 4px;
   }
 
   .title-heading {
-    font-size: 40px;
+    font-size: clamp(28px, 9.5dvh, 42px);
   }
 
-  .title-divider {
-    margin: 14px 0 12px;
+  .title-subtitle {
+    font-size: clamp(13.5px, 4.2dvh, 17px);
+    margin-top: 4px;
+  }
+
+  .title-names {
+    font-size: 14px;
+    margin-top: 6px;
   }
 
   .day-pill {
-    margin-top: 10px;
-    padding: 5px 14px;
+    margin-top: 7px;
+    padding: 4px 14px;
+    font-size: 12px;
+  }
+
+  .title-divider {
+    margin: 10px 0 10px;
+  }
+
+  .btn-start-pulse {
+    padding: 9px 22px;
+    font-size: 14px;
+  }
+
+  .btn-link-subtle {
+    margin-top: 4px;
+    font-size: 12px;
+    padding: 3px 10px;
+  }
+
+  .title-footer {
+    gap: 4px;
+    margin-top: 6px;
+  }
+
+  .install-tip {
+    font-size: 11px;
+    padding: 4px 12px;
+    max-width: 92vw;
+  }
+
+  .title-mini-legend {
+    display: none;
+  }
+
+  /* 2. Walking HUD: ultra-slim top bar + single-row console-style bottom bar */
+  .overlay-hud {
+    padding: calc(var(--sat) + 6px) calc(var(--sar) + 12px) calc(var(--sab) + 8px) calc(var(--sal) + 12px);
+  }
+
+  .hud-dots {
+    gap: 6px;
+  }
+
+  .hud-dot {
+    width: 7.5px;
+    height: 7.5px;
+  }
+
+  .hud-status {
+    margin-top: 3px;
+    font-size: 12.5px;
+  }
+
+  .icon-pill {
+    width: 32px;
+    height: 32px;
+    font-size: 14px;
+  }
+
+  .hud-bottom {
+    display: grid;
+    grid-template-columns: auto 1fr auto;
+    align-items: end;
+    gap: 10px;
+  }
+
+  .touch-controls-row {
+    display: contents;
+  }
+
+  .walk-pad {
+    grid-column: 1;
+    grid-row: 1;
+  }
+
+  .hud-context-row {
+    grid-column: 2;
+    grid-row: 1;
+    min-height: 0;
+    align-self: center;
+  }
+
+  .action-pad {
+    grid-column: 3;
+    grid-row: 1;
+    gap: 8px;
+  }
+
+  .context-pill {
+    padding: 8px 16px;
     font-size: 13px;
+    max-width: 100%;
+  }
+
+  .walk-btn {
+    width: 58px;
+    height: 46px;
+  }
+
+  .walk-arrow {
+    font-size: 18px;
+  }
+
+  .circle-action-btn {
+    width: 48px;
+    height: 48px;
+  }
+
+  .circle-icon {
+    font-size: 16px;
+  }
+
+  .circle-label {
+    font-size: 9px;
+  }
+
+  .whisper-card {
+    top: calc(var(--sat) + 46px);
+    padding: 10px 16px;
+  }
+
+  .whisper-text {
+    font-size: 14.5px;
+  }
+
+  /* 3. Modals & Cards: compact, scrollable, zero cutoff */
+  .overlay-modal,
+  .overlay-finale {
+    padding: calc(var(--sat) + 8px) calc(var(--sar) + 14px) calc(var(--sab) + 8px) calc(var(--sal) + 14px);
+  }
+
+  .polaroid-frame {
+    padding: 8px 8px 10px;
+  }
+
+  .polaroid-caption {
+    margin-top: 6px;
+    font-size: 16px;
+  }
+
+  .mem-photo-layout {
+    gap: 14px;
+    max-height: 100%;
+  }
+
+  .mem-photo-layout .polaroid-frame {
+    max-height: 92dvh;
+    max-width: 38%;
+  }
+
+  .mem-photo-layout .polaroid-mat img {
+    max-height: 64dvh;
   }
 
   .story-card {
-    padding: 14px 16px 12px;
+    padding: 12px 16px 10px;
+    max-height: 92dvh;
   }
 
   .story-title {
-    font-size: 22px;
+    font-size: 21px;
+    margin-top: 3px;
+  }
+
+  .ornament-line {
+    margin: 5px 0 6px;
   }
 
   .story-body {
-    font-size: 14.5px;
-    line-height: 1.5;
+    font-size: 14px;
+    line-height: 1.48;
   }
 
-  .finale-letter-card {
-    padding: 16px 20px 14px;
-    max-height: 90dvh;
+  .story-actions {
+    margin-top: 8px;
   }
 
-  .finale-saludo {
-    font-size: 24px;
-    margin: 4px 0 8px;
+  .btn-primary {
+    padding: 8px 16px;
+    font-size: 13px;
   }
 
-  .pass-inner {
-    padding: 14px 18px 14px;
+  .btn-secondary {
+    padding: 8px 14px;
+    font-size: 12.5px;
+  }
+
+  .letter-card,
+  .future-card {
+    max-height: 94dvh;
+  }
+
+  .letter-inner {
+    padding: 12px 18px 12px;
+    overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
   }
 
   .wax-seal {
-    width: 38px;
-    height: 38px;
-    font-size: 16px;
-    margin-bottom: 8px;
-  }
-
-  .pass-title {
-    font-size: 23px;
+    width: 34px;
+    height: 34px;
+    font-size: 15px;
+    margin-bottom: 6px;
   }
 
   .question-card {
-    padding: 16px 20px;
+    padding: 12px 18px;
+    max-height: 94dvh;
+    overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
   }
 
   .question-text {
-    font-size: 17px;
-    margin: 6px 0 12px;
+    font-size: 16px;
+    margin: 6px 0 10px;
+  }
+
+  .question-options {
+    gap: 7px;
   }
 
   .q-option-btn {
-    padding: 10px 14px;
-    font-size: 14.5px;
+    padding: 9px 13px;
+    font-size: 14px;
+  }
+
+  .question-feedback {
+    margin-top: 8px;
+    min-height: 20px;
+    font-size: 13.5px;
+  }
+
+  .card-footer-actions {
+    margin-top: 10px;
+  }
+
+  .finale-letter-card {
+    padding: 12px 18px 10px;
+    max-height: 94dvh;
+  }
+
+  .finale-saludo {
+    font-size: 22px;
+    margin: 2px 0 6px;
+  }
+
+  .finale-paragraphs p {
+    font-size: 14px;
+    line-height: 1.48;
+    margin-bottom: 8px;
+  }
+
+  .finale-closing {
+    margin-top: 8px;
+    padding-top: 8px;
+  }
+
+  .finale-pregunta {
+    font-size: 17px;
+    margin-bottom: 8px;
+  }
+
+  .choice-btn {
+    padding: 8px 16px;
+    font-size: 15px;
+    min-width: 120px;
+  }
+
+  .force-yes-card {
+    padding: 14px 18px;
+    max-height: 94dvh;
+    overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
+    gap: 8px;
+  }
+
+  .pass-card {
+    max-height: 94dvh;
+    padding: 7px;
+  }
+
+  .pass-inner {
+    padding: 12px 16px;
+  }
+
+  .pass-title {
+    font-size: 21px;
+    margin-top: 6px;
+  }
+
+  .pass-stamp {
+    margin-top: 10px;
+    padding: 5px 14px;
+    font-size: 11px;
+  }
+
+  .pass-actions {
+    margin-top: 10px;
+    gap: 8px;
+  }
+
+  .finale-sky-ui {
+    padding: calc(var(--sat) + 6px) calc(var(--sar) + 12px) calc(var(--sab) + 8px) calc(var(--sal) + 12px);
+  }
+
+  .sky-top-banner {
+    padding: 5px 10px 5px 16px;
+  }
+
+  .sky-title {
+    font-size: 16px;
+  }
+
+  .sky-pill {
+    padding: 6px 11px;
+    font-size: 12px;
+  }
+
+  .gallery-overlay {
+    padding: calc(var(--sat) + 8px) calc(var(--sar) + 14px) calc(var(--sab) + 8px) calc(var(--sal) + 14px);
+  }
+
+  .gallery-header {
+    padding-bottom: 6px;
+  }
+
+  .gallery-title {
+    font-size: 22px;
+  }
+
+  .gallery-grid {
+    grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+    gap: 10px;
+  }
+
+  .gallery-footer {
+    padding-top: 8px;
+  }
+
+  .overlay-zoom {
+    padding: calc(var(--sat) + 8px) calc(var(--sar) + 14px) calc(var(--sab) + 8px) calc(var(--sal) + 14px);
+  }
+
+  .zoom-polaroid {
+    max-height: calc(100dvh - 16px);
+    padding: 8px 8px 10px;
+  }
+
+  .zoom-img-wrap,
+  .zoom-img-wrap img {
+    max-height: calc(100dvh - 68px);
+  }
+
+  .zoom-caption {
+    font-size: 17px;
+    margin-top: 6px;
   }
 }

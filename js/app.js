@@ -389,11 +389,18 @@
 
     _bindEvents() {
       // Resize & orientation changes (iPhone 17 rotation + Safari toolbar show/hide)
-      const handleResize = () => this.world.resize();
+      const handleResize = () => {
+        window.scrollTo(0, 0);
+        this.world.resize();
+      };
       window.addEventListener('resize', handleResize);
+      if (window.visualViewport) {
+        window.visualViewport.addEventListener('resize', handleResize);
+      }
       window.addEventListener('orientationchange', () => {
-        setTimeout(handleResize, 120);
-        setTimeout(handleResize, 360);
+        setTimeout(handleResize, 80);
+        setTimeout(handleResize, 260);
+        setTimeout(handleResize, 520);
       });
 
       // Prevent Safari double-tap zoom and pinch gestures outside scrollable elements

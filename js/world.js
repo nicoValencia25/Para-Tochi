@@ -188,6 +188,8 @@
       // Viewport metrics (updated on resize)
       this.cssW = window.innerWidth || 402;
       this.cssH = window.innerHeight || 874;
+      this._lastRectW = 0;
+      this._lastRectH = 0;
       this.dpr = Math.min(window.devicePixelRatio || 1, 3);
       this.zoom = 1.0;
       this.vw = this.cssW;
@@ -203,16 +205,22 @@
 
     resize() {
       const rect = this.canvas.getBoundingClientRect();
-      this.cssW = Math.max(320, rect.width || window.innerWidth);
-      this.cssH = Math.max(320, rect.height || window.innerHeight);
+      const rawW = rect.width || window.innerWidth || 402;
+      const rawH = rect.height || window.innerHeight || 320;
+      const prevPortrait = this.isPortrait;
+
+      this._lastRectW = Math.round(rawW);
+      this._lastRectH = Math.round(rawH);
+      this.cssW = Math.max(180, rawW);
+      this.cssH = Math.max(180, rawH);
       this.dpr = Math.min(window.devicePixelRatio || 1, 3);
       this.isPortrait = this.cssH > this.cssW;
 
-      // Smart responsive virtual resolution tuned for iPhone 17 Portrait & Landscape + Desktop
+      // Smart responsive virtual resolution tuned for iPhone 17 Portrait, Short Safari Landscape, PWA Landscape & Desktop
       if (this.isPortrait) {
-        this.zoom = clamp(this.cssW / 470, 0.80, 1.05);
+        this.zoom = clamp(this.cssW / 470, 0.78, 1.05);
       } else {
-        this.zoom = clamp(this.cssH / 520, 0.72, 1.0);
+        this.zoom = clamp(this.cssH / 540, 0.52, 1.0);
       }
 
       this.vw = this.cssW / this.zoom;
@@ -224,6 +232,14 @@
         this.canvas.width = targetW;
         this.canvas.height = targetH;
       }
+
+      // Re-distribute ambient particles cleanly when switching orientation
+      if (this._particlesInit && prevPortrait !== this.isPortrait) {
+        for (let i = 0; i < this.particles.length; i++) {
+          this.particles[i].x = this.rng() * this.vw;
+          this.particles[i].y = this.rng() * this.vh * 0.85;
+        }
+      }
     }
 
     getGroundY() {
@@ -231,7 +247,7 @@
         // Leave generous space below ground for ergonomic thumb controls on iPhone 17 portrait
         return this.vh * (0.68 + this.finaleBlend * 0.14);
       }
-      return this.vh * (0.74 + this.finaleBlend * 0.13);
+      return this.vh * (0.76 + this.finaleBlend * 0.12);
     }
 
     getLookahead() {
@@ -631,6 +647,15 @@
     }
 
     render() {
+      // Auto-sync canvas dimensions if Safari toolbar or orientation animated since last frame
+      const rect = this.canvas.getBoundingClientRect();
+      if (
+        Math.abs(Math.round(rect.width) - this._lastRectW) > 1 ||
+        Math.abs(Math.round(rect.height) - this._lastRectH) > 1
+      ) {
+        this.resize();
+      }
+
       const ctx = this.ctx;
       const w = this.vw;
       const h = this.vh;
