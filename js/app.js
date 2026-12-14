@@ -109,8 +109,10 @@
       this.whisperTimer = 0;
       this.lastMimoIndex = -1;
 
+      // Always start fresh — remove any previously saved progress from older versions
+      try { localStorage.removeItem(STORAGE_KEY); } catch (_) {}
+
       this._bindDom();
-      this._loadProgress();
       this._populateStaticContent();
       this._bindEvents();
       this._updateOverlayVisibility();
@@ -307,14 +309,8 @@
     }
 
     _refreshTitleButtons() {
-      const lit = this._countLitMonths();
-      if (lit > 0) {
-        this.el.titlePromptText.textContent = `Continuar caminando (${lit}/${this.config.meses.length} velas)`;
-        this.el.btnRestartFresh.classList.remove('hidden');
-      } else {
-        this.el.titlePromptText.textContent = this.config.texto_inicio || 'Tocá para empezar a caminar juntos';
-        this.el.btnRestartFresh.classList.add('hidden');
-      }
+      this.el.titlePromptText.textContent = this.config.texto_inicio || 'Tocá para empezar a caminar juntos';
+      this.el.btnRestartFresh.classList.add('hidden');
     }
 
     _preloadFirstPhotos() {
@@ -327,47 +323,7 @@
     }
 
     _saveProgress() {
-      try {
-        const data = {
-          lit: this.config.meses.filter((m) => m.isLit).map((m) => m.numero),
-          solved: this.config.meses.filter((m) => m.questionSolved).map((m) => m.numero),
-          passUnlocked: this.passUnlocked,
-          futureUnlocked: this.world.futureUnlocked,
-          playerX: Math.round(this.world.playerX)
-        };
-        localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
-      } catch (_) {}
-    }
-
-    _loadProgress() {
-      try {
-        const raw = localStorage.getItem(STORAGE_KEY);
-        if (!raw) return;
-        const data = JSON.parse(raw);
-        if (!data || !Array.isArray(data.lit)) return;
-
-        const litSet = new Set(data.lit);
-        const solvedSet = new Set(Array.isArray(data.solved) ? data.solved : []);
-        for (const m of this.config.meses) {
-          if (litSet.has(m.numero)) {
-            m.isLit = true;
-            m.lightProgress = 1.0;
-          }
-          if (solvedSet.has(m.numero)) {
-            m.questionSolved = true;
-          }
-        }
-        if (data.passUnlocked) this.passUnlocked = true;
-        if (data.futureUnlocked) {
-          this.world.futureUnlocked = true;
-          this.world.maxWorldX = this.world.futureHouseX + 140.0;
-        }
-        if (typeof data.playerX === 'number' && !isNaN(data.playerX)) {
-          this.world.playerX = Math.max(this.world.minWorldX, Math.min(this.world.maxWorldX, data.playerX));
-          this.world.cameraX = this.world.playerX;
-        }
-        this.world.allLit = this._countLitMonths() >= this.config.meses.length;
-      } catch (_) {}
+      // Intentionally no persistence: the journey resets fresh every time the app is closed
     }
 
     _resetProgress() {
@@ -377,14 +333,27 @@
         m.lightProgress = 0;
         m.questionSolved = false;
       }
+      this.state = GameState.Title;
+      this.activeMonthIndex = -1;
       this.passUnlocked = false;
+      this.whisperTimer = 0;
+      this.toastTimer = 0;
+      this.kissTimer = 0;
+      this._closePhotoZoom(true);
+      this.audio.exitFinale();
       this.world.futureUnlocked = false;
       this.world.allLit = false;
+      this.world.finaleBlend = 0;
+      this.world.worldDim = 0;
+      this.world.chargeProgress = 0;
+      this.world.chargingMonthIndex = -1;
       this.world.maxWorldX = this.world.miradorX + 120.0;
       this.world.playerX = 180.0;
       this.world.cameraX = 180.0;
       this.world.playerFacing = 1.0;
+      this._lockModalInput();
       this._refreshTitleButtons();
+      this._updateOverlayVisibility();
     }
 
     _bindEvents() {

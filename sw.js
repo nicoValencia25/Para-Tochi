@@ -1,5 +1,5 @@
 // Offline Service Worker with relative paths (compatible with GitHub Pages subpaths)
-const CACHE_NAME = 'para-tochi-v3';
+const CACHE_NAME = 'para-tochi-v4';
 const CORE_ASSETS = [
   './',
   './index.html',
